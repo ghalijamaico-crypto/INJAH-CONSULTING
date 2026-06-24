@@ -1,0 +1,54 @@
+{% extends "admin_base.html" %}
+{% set active = collection %}
+{% block title %}{{ title }} — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>{{ title }}</p>
+    <h1>Gestion {{ title }}</h1>
+  </div>
+  <form method="POST" action="{{ url_for('admin_add_collection', collection=collection) }}"><button type="submit">+ Ajouter</button></form>
+</section>
+
+<section class="panel">
+  <form method="POST" action="{{ url_for('admin_save_collection', collection=collection) }}">
+    <input type="hidden" name="count" value="{{ data[collection]|length }}">
+    <div class="admin-cards">
+      {% for item in data[collection] %}
+      <article class="edit-card wide">
+        <div class="card-title">
+          <strong>{{ item.title or item.name }}</strong>
+          <form method="POST" action="{{ url_for('admin_delete_collection', collection=collection, index=loop.index0) }}"><button type="submit" class="danger">Supprimer</button></form>
+        </div>
+
+        <label class="check"><input type="checkbox" name="active_{{ loop.index0 }}" {% if item.active %}checked{% endif %}> Visible sur le site</label>
+        <input type="hidden" name="key_{{ loop.index0 }}" value="{{ item.key }}">
+
+        {% if collection == 'team' %}
+          <label>Nom <input name="name_{{ loop.index0 }}" value="{{ item.name }}"></label>
+          <label>Poste <input name="role_{{ loop.index0 }}" value="{{ item.role }}"></label>
+          <label>Étiquette <input name="tag_{{ loop.index0 }}" value="{{ item.tag }}"></label>
+          <label>Photo dans static/img <input name="photo_{{ loop.index0 }}" value="{{ item.photo }}"></label>
+          <label>LinkedIn <input name="linkedin_{{ loop.index0 }}" value="{{ item.linkedin }}"></label>
+        {% else %}
+          <label>Numéro <input name="number_{{ loop.index0 }}" value="{{ item.number }}"></label>
+          <label>Titre <input name="title_{{ loop.index0 }}" value="{{ item.title }}"></label>
+          <label>Résumé court <textarea name="summary_{{ loop.index0 }}" rows="2">{{ item.summary }}</textarea></label>
+        {% endif %}
+
+        <label>Texte détaillé / intro modale <textarea name="intro_{{ loop.index0 }}" rows="4">{{ item.intro }}</textarea></label>
+        <div class="two-cols">
+          <label>Titre colonne gauche <input name="a_title_{{ loop.index0 }}" value="{{ item.a_title }}"></label>
+          <label>Titre colonne droite <input name="b_title_{{ loop.index0 }}" value="{{ item.b_title }}"></label>
+        </div>
+        <div class="two-cols">
+          <label>Liste gauche, une ligne par point <textarea name="a_{{ loop.index0 }}" rows="7">{{ item.a|join('\n') }}</textarea></label>
+          <label>Liste droite, une ligne par point <textarea name="b_{{ loop.index0 }}" rows="7">{{ item.b|join('\n') }}</textarea></label>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <button class="save-all">Enregistrer {{ title }}</button>
+  </form>
+</section>
+{% endblock %}

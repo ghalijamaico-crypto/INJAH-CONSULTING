@@ -1,0 +1,37 @@
+{% extends "admin_base.html" %}
+{% set active = "dashboard" %}
+{% block title %}Dashboard — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Administration</p>
+    <h1>Piloter le site INJAH</h1>
+  </div>
+  <div class="quick-stats">
+    <span>{{ data.expertises|length }} expertises</span>
+    <span>{{ data.team|length }} membres</span>
+    <span>{{ data.cases|length }} cas clients</span>
+    <span>{{ data.stats|length }} chiffres</span>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>Vue d’ensemble</h2>
+      <p>Chaque partie du site a maintenant sa propre page d’administration.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <a class="dashboard-card" href="{{ url_for('admin_hero') }}"><strong>Hero</strong><span>Titre, sous-titre, CTA</span></a>
+    <a class="dashboard-card" href="{{ url_for('admin_stats') }}"><strong>Chiffres</strong><span>Compteurs de crédibilité</span></a>
+    <a class="dashboard-card" href="{{ url_for('admin_expertises') }}"><strong>Expertises</strong><span>Ajouter et modifier les services</span></a>
+    <a class="dashboard-card" href="{{ url_for('admin_team') }}"><strong>Équipe</strong><span>Profils et LinkedIn</span></a>
+    <a class="dashboard-card" href="{{ url_for('admin_cases') }}"><strong>Cas clients</strong><span>Exemples concrets</span></a>
+    <a class="dashboard-card" href="{{ url_for('admin_contact') }}"><strong>Contact</strong><span>Texte et WhatsApp</span></a>
+    {% if super_admin %}<a class="dashboard-card" href="{{ url_for('admin_users') }}"><strong>Utilisateurs</strong><span>Identifiants et mots de passe</span></a>{% endif %}
+    <a class="dashboard-card" href="{{ url_for('admin_activity') }}"><strong>Journal</strong><span>Qui a modifié quoi</span></a>
+  </div>
+</section>
+{% endblock %}

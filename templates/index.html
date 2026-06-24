@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INJAH Consulting — Conseil financier & stratégique</title>
+  <meta name="description" content="INJAH Consulting accompagne les dirigeants, PME et investisseurs dans leurs décisions financières, stratégiques et de transformation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+  <div class="cursor-glow"></div>
+  <div class="ambient-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header liquid-glass">
+    <a href="#top" class="brand brand-ic-only" aria-label="INJAH Consulting">
+      <img class="header-ic" src="{{ url_for('static', filename='img/' ~ data.settings.header_logo) }}" alt="INJAH Consulting">
+    </a>
+
+    <button class="nav-toggle" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+
+    <div class="nav-center">{{ data.hero.eyebrow }}</div>
+
+    <nav class="nav">
+      <a href="#expertises">Expertises</a>
+      <a href="#equipe">Équipe</a>
+      <a href="#cas">Cas clients</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="{{ url_for('static', filename='video/hero-bg.mp4') }}" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+
+      <div class="hero-inner">
+        <div class="hero-logo-integrated reveal">
+          <div class="logo-aura"></div>
+          <img src="{{ url_for('static', filename='img/' ~ data.settings.hero_logo) }}" alt="INJAH Consulting">
+        </div>
+
+        <h1 class="reveal delay-1">
+          {% for line in data.hero.title_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+        </h1>
+
+        <p class="hero-text reveal delay-2">{{ data.hero.subtitle }}</p>
+
+        <div class="hero-actions reveal delay-3">
+          <a href="#contact" class="btn btn-primary">{{ data.hero.primary_cta }}</a>
+          <a href="#expertises" class="btn btn-secondary">{{ data.hero.secondary_cta }}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertises" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Expertises</p>
+        <h2>Quatre leviers. Une réponse claire.</h2>
+      </div>
+
+      <div class="cards four">
+        {% for item in data.expertises if item.active %}
+        <button class="premium-card liquid-glass reveal" data-modal="{{ item.key }}">
+          <span>{{ item.number }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <b>Explorer →</b>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="pourquoi" class="section stats-section">
+      <div class="section-head reveal">
+        <h2>Des repères clairs avant de décider.</h2>
+        <p>Des preuves simples, visibles et rassurantes pour comprendre la valeur de l’accompagnement INJAH.</p>
+      </div>
+
+      <div class="stats-grid">
+        {% for stat in data.stats %}
+        <div class="stat-card liquid-glass reveal">
+          <strong><span class="counter" data-target="{{ stat.value }}">0</span>{{ stat.suffix }}</strong>
+          <p>{{ stat.label }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="equipe" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Notre équipe</p>
+        <h2>Des profils seniors pour les décisions importantes.</h2>
+      </div>
+
+      <div class="team-grid">
+        {% for member in data.team if member.active %}
+        <button class="team-card liquid-glass reveal" data-modal="{{ member.key }}">
+          {% if member.photo %}
+            <img src="{{ url_for('static', filename='img/' ~ member.photo) }}" alt="{{ member.name }}">
+          {% else %}
+            <div class="avatar-placeholder">{{ member.name[:2] }}</div>
+          {% endif %}
+          <span>{{ member.tag }}</span>
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+          <b>Voir le profil →</b>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="cas" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cas clients</p>
+        <h2>Trois situations fréquentes.</h2>
+      </div>
+
+      <div class="cards three">
+        {% for case in data.cases if case.active %}
+        <button class="case-card liquid-glass reveal" data-modal="{{ case.key }}">
+          <span>{{ case.number }}</span>
+          <h3>{{ case.title }}</h3>
+          <p>{{ case.summary }}</p>
+          <b>Explorer →</b>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="contact-copy reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>{{ data.contact.title }}</h2>
+        <p>{{ data.contact.subtitle }}</p>
+        <a class="whatsapp-btn" href="https://wa.me/{{ data.settings.whatsapp }}" target="_blank" rel="noopener">
+          {{ data.contact.button }}
+        </a>
+      </div>
+
+      <form class="contact-form liquid-glass reveal delay-1" id="contactForm">
+        <div class="form-note">
+          <strong>Demande confidentielle</strong>
+          <span>Votre message est analysé avant toute prise de contact.</span>
+        </div>
+
+        <div class="form-row">
+          <label>Nom complet<input type="text" name="name" placeholder="Votre nom" required></label>
+          <label>Entreprise<input type="text" name="company" placeholder="Nom de l’entreprise"></label>
+        </div>
+
+        <div class="form-row">
+          <label>Email<input type="email" name="email" placeholder="votre@email.com" required></label>
+          <label>Téléphone<input type="tel" name="phone" placeholder="+212 ..."></label>
+        </div>
+
+        <div class="form-row">
+          <label>Besoin
+            <select name="service">
+              <option value="">Sélectionner</option>
+              {% for item in data.expertises if item.active %}
+              <option>{{ item.title }}</option>
+              {% endfor %}
+              <option>Autre</option>
+            </select>
+          </label>
+
+          <label>Urgence
+            <select name="urgency">
+              <option value="">Sélectionner</option>
+              <option>Immédiat</option>
+              <option>Sous 30 jours</option>
+              <option>Projet à préparer</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Adresse / Ville<input type="text" name="address" placeholder="Adresse, ville ou localisation du projet"></label>
+
+        <label>Message<textarea name="message" rows="5" placeholder="Expliquez votre situation en quelques lignes..." required></textarea></label>
+
+        <button class="btn btn-primary form-btn" type="submit">Envoyer ma demande</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="{{ url_for('static', filename='img/' ~ data.settings.hero_logo) }}" alt="INJAH Consulting">
+      <p>Conseil en financement, stratégie, restructuration et transformation digitale.</p>
+      <p>{{ data.settings.location }} · {{ data.settings.footer_email }} · WhatsApp disponible</p>
+    </div>
+    <a href="#top">Retour en haut</a>
+  </footer>
+
+  <div class="modal" id="infoModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-card liquid-glass">
+      <button class="modal-close" data-close-modal>×</button>
+      <p class="eyebrow" id="modalKicker"></p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalIntro"></p>
+      <div class="modal-columns">
+        <div><h4 id="modalATitle">Ce que nous faisons</h4><ul id="modalListA"></ul></div>
+        <div><h4 id="modalBTitle">Ce que vous gagnez</h4><ul id="modalListB"></ul></div>
+      </div>
+      <div id="modalExtra"></div>
+      <a href="#contact" class="btn btn-primary modal-cta" data-close-modal>Contacter INJAH</a>
+    </article>
+  </div>
+
+  <script>
+    window.MODAL_DATA = {{ modal_data|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

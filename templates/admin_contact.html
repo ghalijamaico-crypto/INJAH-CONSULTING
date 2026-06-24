@@ -1,0 +1,20 @@
+{% extends "admin_base.html" %}
+{% set active = "contact" %}
+{% block title %}Contact — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Contact</p>
+    <h1>Bloc contact</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="POST" action="{{ url_for('admin_save_contact') }}" class="grid-form">
+    <label>Titre <input name="title" value="{{ data.contact.title }}"></label>
+    <label>Sous-titre <textarea name="subtitle" rows="4">{{ data.contact.subtitle }}</textarea></label>
+    <label>Bouton WhatsApp <input name="button" value="{{ data.contact.button }}"></label>
+    <button>Enregistrer contact</button>
+  </form>
+</section>
+{% endblock %}

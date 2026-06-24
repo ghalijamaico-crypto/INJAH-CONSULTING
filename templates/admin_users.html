@@ -1,0 +1,41 @@
+{% extends "admin_base.html" %}
+{% set active = "users" %}
+{% block title %}Utilisateurs — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Utilisateurs</p>
+    <h1>Comptes équipe</h1>
+  </div>
+  <form method="POST" action="{{ url_for('admin_add_user') }}"><button type="submit">+ Ajouter un utilisateur</button></form>
+</section>
+
+<section class="panel">
+  <form method="POST" action="{{ url_for('admin_save_users') }}">
+    <input type="hidden" name="count" value="{{ data.users|length }}">
+    <div class="admin-cards">
+      {% for account in data.users %}
+      <article class="edit-card">
+        <div class="card-title">
+          <strong>{{ account.name }}</strong>
+          <form method="POST" action="{{ url_for('admin_delete_user', index=loop.index0) }}"><button type="submit" class="danger">Supprimer</button></form>
+        </div>
+
+        <label class="check"><input type="checkbox" name="active_{{ loop.index0 }}" {% if account.active %}checked{% endif %}> Compte actif</label>
+        <label class="check"><input type="checkbox" name="must_change_password_{{ loop.index0 }}" {% if account.must_change_password %}checked{% endif %}> Forcer changement au prochain login</label>
+        <label>Nom affiché <input name="name_{{ loop.index0 }}" value="{{ account.name }}"></label>
+        <label>Identifiant <input name="username_{{ loop.index0 }}" value="{{ account.username }}"></label>
+        <label>Mot de passe <input name="password_{{ loop.index0 }}" value="{{ account.password }}"></label>
+        <label>Rôle
+          <select name="role_{{ loop.index0 }}">
+            <option value="admin" {% if account.role == 'admin' %}selected{% endif %}>Admin</option>
+            <option value="super_admin" {% if account.role == 'super_admin' %}selected{% endif %}>Super Admin</option>
+          </select>
+        </label>
+      </article>
+      {% endfor %}
+    </div>
+    <button class="save-all">Enregistrer les utilisateurs</button>
+  </form>
+</section>
+{% endblock %}

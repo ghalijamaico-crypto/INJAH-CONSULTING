@@ -1,0 +1,32 @@
+{% extends "admin_base.html" %}
+{% set active = "hero" %}
+{% block title %}Hero — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Hero</p>
+    <h1>Premier écran du site</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="POST" action="{{ url_for('admin_save_hero') }}" class="grid-form">
+    <label>Accroche navbar
+      <input name="eyebrow" value="{{ data.hero.eyebrow }}">
+    </label>
+    <label>Titre, une ligne par phrase
+      <textarea name="title_lines" rows="5">{{ data.hero.title_lines|join('\n') }}</textarea>
+    </label>
+    <label>Sous-titre
+      <textarea name="subtitle" rows="4">{{ data.hero.subtitle }}</textarea>
+    </label>
+    <label>Bouton principal
+      <input name="primary_cta" value="{{ data.hero.primary_cta }}">
+    </label>
+    <label>Bouton secondaire
+      <input name="secondary_cta" value="{{ data.hero.secondary_cta }}">
+    </label>
+    <button>Enregistrer le Hero</button>
+  </form>
+</section>
+{% endblock %}

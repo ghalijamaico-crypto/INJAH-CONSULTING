@@ -1,0 +1,32 @@
+{% extends "admin_base.html" %}
+{% set active = "stats" %}
+{% block title %}Chiffres — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Chiffres</p>
+    <h1>Crédibilité & compteurs</h1>
+  </div>
+  <form method="POST" action="{{ url_for('admin_add_stat') }}"><button type="submit">+ Ajouter un chiffre</button></form>
+</section>
+
+<section class="panel">
+  <form method="POST" action="{{ url_for('admin_save_stats') }}">
+    <input type="hidden" name="count" value="{{ data.stats|length }}">
+    <div class="admin-cards">
+      {% for stat in data.stats %}
+      <article class="edit-card">
+        <div class="card-title">
+          <strong>Chiffre {{ loop.index }}</strong>
+          <form method="POST" action="{{ url_for('admin_delete_stat', index=loop.index0) }}"><button type="submit" class="danger">Supprimer</button></form>
+        </div>
+        <label>Valeur <input type="number" name="value_{{ loop.index0 }}" value="{{ stat.value }}"></label>
+        <label>Suffixe <input name="suffix_{{ loop.index0 }}" value="{{ stat.suffix }}"></label>
+        <label>Texte <textarea name="label_{{ loop.index0 }}" rows="4">{{ stat.label }}</textarea></label>
+      </article>
+      {% endfor %}
+    </div>
+    <button class="save-all">Enregistrer les chiffres</button>
+  </form>
+</section>
+{% endblock %}

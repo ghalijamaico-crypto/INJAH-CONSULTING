@@ -1,0 +1,313 @@
+{
+  "settings": {
+    "brand": "INJAH Consulting",
+    "admin_note": "Modifie le site depuis cette interface. Les changements sont stockés dans data.json.",
+    "whatsapp": "212618530854",
+    "footer_email": "Contact via formulaire",
+    "location": "Rabat",
+    "hero_logo": "injah-logo-final-one-h.png",
+    "header_logo": "ic-logo-final-transparent.png"
+  },
+  "hero": {
+    "eyebrow": "Conseil financier & stratégique",
+    "title_lines": [
+      "Financez.",
+      "Structurez.",
+      "Développez."
+    ],
+    "subtitle": "Des décisions financières plus claires. Des projets mieux financés. Une croissance mieux pilotée.",
+    "primary_cta": "Prendre rendez-vous",
+    "secondary_cta": "Découvrir les expertises"
+  },
+  "stats": [
+    {
+      "value": 25,
+      "suffix": "+",
+      "label": "Années d’expérience cumulée en finance, banque et stratégie."
+    },
+    {
+      "value": 2,
+      "suffix": "",
+      "label": "Directeurs associés pour accompagner les décisions sensibles."
+    },
+    {
+      "value": 4,
+      "suffix": "",
+      "label": "Domaines d’expertise : financement, stratégie, restructuration et digital."
+    },
+    {
+      "value": 48,
+      "suffix": "h",
+      "label": "Délai de réponse ouvré après réception de votre demande."
+    }
+  ],
+  "expertises": [
+    {
+      "number": "01",
+      "key": "financement",
+      "title": "Financement",
+      "summary": "Dossiers bancaires, business plans, garanties, négociation.",
+      "intro": "Préparer, structurer et défendre vos dossiers de financement auprès des partenaires financiers.",
+      "a_title": "Ce que nous faisons",
+      "b_title": "Ce que vous gagnez",
+      "a": [
+        "Analyse du besoin de financement",
+        "Business plan et prévisionnels",
+        "Montage du dossier bancaire",
+        "Appui dans la négociation"
+      ],
+      "b": [
+        "Dossier plus crédible",
+        "Hypothèses mieux défendues",
+        "Échanges plus rapides",
+        "Décision mieux préparée"
+      ],
+      "active": true
+    },
+    {
+      "number": "02",
+      "key": "strategie",
+      "title": "Stratégie",
+      "summary": "Diagnostic, priorités, croissance, plan d’action.",
+      "intro": "Clarifier la trajectoire, prioriser les décisions et structurer un plan de croissance réaliste.",
+      "a_title": "Ce que nous faisons",
+      "b_title": "Ce que vous gagnez",
+      "a": [
+        "Diagnostic stratégique",
+        "Analyse SWOT et priorités",
+        "Scénarios de développement",
+        "Plan d’action opérationnel"
+      ],
+      "b": [
+        "Vision plus claire",
+        "Priorités hiérarchisées",
+        "Décisions appuyées par les chiffres",
+        "Feuille de route concrète"
+      ],
+      "active": true
+    },
+    {
+      "number": "03",
+      "key": "restructuration",
+      "title": "Restructuration",
+      "summary": "Trésorerie, dette, cash-flow, plan de sortie.",
+      "intro": "Restaurer la visibilité dans les périodes sensibles et accompagner les discussions financières.",
+      "a_title": "Ce que nous faisons",
+      "b_title": "Ce que vous gagnez",
+      "a": [
+        "Analyse de trésorerie",
+        "Modélisation des cash-flows",
+        "Reprofilage et négociation",
+        "Suivi post-restructuration"
+      ],
+      "b": [
+        "Meilleure maîtrise",
+        "Plan réaliste",
+        "Échanges structurés",
+        "Sortie progressive de la tension"
+      ],
+      "active": true
+    },
+    {
+      "number": "04",
+      "key": "digital",
+      "title": "Digital & BI",
+      "summary": "CRM, tableaux de bord, automatisation, pilotage.",
+      "intro": "Mettre en place des outils utiles pour mieux piloter l’activité et améliorer la performance.",
+      "a_title": "Ce que nous faisons",
+      "b_title": "Ce que vous gagnez",
+      "a": [
+        "Audit digital",
+        "CRM, BI et tableaux de bord",
+        "Automatisation des processus",
+        "Conduite du changement"
+      ],
+      "b": [
+        "Données plus fiables",
+        "Moins de tâches répétitives",
+        "Pilotage plus rapide",
+        "Outils adaptés à l’équipe"
+      ],
+      "active": true
+    }
+  ],
+  "team": [
+    {
+      "key": "samir",
+      "name": "Samir Benhima",
+      "role": "Directeur associé",
+      "tag": "Finance & Stratégie",
+      "photo": "samir-benhima.jpg",
+      "linkedin": "https://www.linkedin.com/in/samir-benhima-2598887b/",
+      "intro": "Directeur associé, spécialisé en financement, structuration bancaire et conseil stratégique.",
+      "a_title": "Expertise",
+      "b_title": "Parcours",
+      "a": [
+        "Financement PME",
+        "Stratégie de croissance",
+        "Accompagnement bancaire",
+        "Structuration financière"
+      ],
+      "b": [
+        "Certifié Strategy@HEC Paris",
+        "Expérience senior en institutions financières",
+        "Accompagnement de dirigeants",
+        "Lecture concrète des enjeux marché"
+      ],
+      "active": true
+    },
+    {
+      "key": "younes",
+      "name": "Younes Jamai",
+      "role": "Directeur associé",
+      "tag": "Banque, industrie & conseil",
+      "photo": "younes-jamai.jpg",
+      "linkedin": "https://www.linkedin.com/in/younes-jamai-46049976/",
+      "intro": "Directeur associé, expert en financement, investissement et développement d’entreprises.",
+      "a_title": "Expertise",
+      "b_title": "Parcours",
+      "a": [
+        "Dossiers de financement",
+        "Projets d’investissement",
+        "Conseil financier",
+        "Restructuration"
+      ],
+      "b": [
+        "CSG ISCAE Casablanca",
+        "Expérience banque et développement économique",
+        "Projets industriels",
+        "Conseil orienté résultat"
+      ],
+      "active": true
+    },
+    {
+      "key": "nabil",
+      "name": "Nabil Benjelloun",
+      "role": "Manager",
+      "tag": "Digital & Business Intelligence",
+      "photo": "",
+      "linkedin": "",
+      "intro": "Manager, spécialisé dans la transformation digitale, la business intelligence et l’organisation.",
+      "a_title": "Expertise",
+      "b_title": "Parcours",
+      "a": [
+        "Business Intelligence",
+        "Tableaux de bord",
+        "Automatisation",
+        "CRM et outils digitaux"
+      ],
+      "b": [
+        "Paris 1 Panthéon-Sorbonne",
+        "Expérience marketing digital et conseil",
+        "Direction Digital 84 Casablanca",
+        "Accompagnement au changement"
+      ],
+      "active": true
+    }
+  ],
+  "cases": [
+    {
+      "number": "01",
+      "key": "cas-financement",
+      "title": "Obtenir un financement",
+      "summary": "Convaincre avec un dossier solide.",
+      "intro": "Un dirigeant doit convaincre une banque ou un partenaire financier avec un dossier solide.",
+      "a_title": "Intervention",
+      "b_title": "Résultat",
+      "a": [
+        "Clarification du besoin",
+        "Prévisionnels financiers",
+        "Argumentaire bancaire",
+        "Suivi des échanges"
+      ],
+      "b": [
+        "Dossier plus solide",
+        "Crédibilité renforcée",
+        "Décision plus rapide",
+        "Négociation mieux préparée"
+      ],
+      "active": true
+    },
+    {
+      "number": "02",
+      "key": "cas-tresorerie",
+      "title": "Restructurer",
+      "summary": "Retrouver de la visibilité et de l’oxygène.",
+      "intro": "L’entreprise traverse une tension de trésorerie ou une pression sur la dette.",
+      "a_title": "Intervention",
+      "b_title": "Résultat",
+      "a": [
+        "Diagnostic de trésorerie",
+        "Priorités court terme",
+        "Reprofilage possible",
+        "Plan de suivi"
+      ],
+      "b": [
+        "Moins d’improvisation",
+        "Plan clair",
+        "Échanges structurés",
+        "Retour progressif à l’équilibre"
+      ],
+      "active": true
+    },
+    {
+      "number": "03",
+      "key": "cas-croissance",
+      "title": "Accélérer la croissance",
+      "summary": "Grandir sans se disperser.",
+      "intro": "L’entreprise veut grandir sans se disperser.",
+      "a_title": "Intervention",
+      "b_title": "Résultat",
+      "a": [
+        "Diagnostic stratégique",
+        "Plan de croissance",
+        "Structuration opérationnelle",
+        "Digitalisation utile"
+      ],
+      "b": [
+        "Priorités claires",
+        "Ressources mieux allouées",
+        "Pilotage plus simple",
+        "Croissance maîtrisée"
+      ],
+      "active": true
+    }
+  ],
+  "contact": {
+    "title": "Parlons de votre projet.",
+    "subtitle": "Expliquez votre besoin. INJAH vous recontactera sous 48 heures ouvrées.",
+    "button": "Nous contacter sur WhatsApp →"
+  },
+  "users": [
+    {
+      "username": "yjamai.admin",
+      "password": "Temp#INJAH2026!",
+      "name": "Younes Jamai",
+      "role": "super_admin",
+      "active": true,
+      "must_change_password": true
+    },
+    {
+      "username": "sbenhima.admin",
+      "password": "Temp#INJAH2026!",
+      "name": "Samir Benhima",
+      "role": "admin",
+      "active": true,
+      "must_change_password": true
+    },
+    {
+      "username": "nbenjelloun.admin",
+      "password": "Temp#INJAH2026!",
+      "name": "Nabil Benjelloun",
+      "role": "admin",
+      "active": true,
+      "must_change_password": true
+    }
+  ],
+  "activity_log": [],
+  "email_settings": {
+    "provider": "resend",
+    "mode": "admin_only_option_b",
+    "client_auto_email": false
+  }
+}

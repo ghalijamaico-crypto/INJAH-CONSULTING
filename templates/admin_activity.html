@@ -1,0 +1,24 @@
+{% extends "admin_base.html" %}
+{% set active = "activity" %}
+{% block title %}Journal — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Journal d’activité</p>
+    <h1>Historique des actions</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="activity-list">
+    {% for item in data.activity_log %}
+    <div class="activity-item">
+      <strong>{{ item.action }}</strong>
+      <span>{{ item.date }} · {{ item.user }}</span>
+    </div>
+    {% else %}
+    <p class="muted">Aucune activité enregistrée pour le moment.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

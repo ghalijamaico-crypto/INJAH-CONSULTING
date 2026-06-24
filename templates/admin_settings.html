@@ -1,0 +1,26 @@
+{% extends "admin_base.html" %}
+{% set active = "settings" %}
+{% block title %}Réglages — INJAH Admin{% endblock %}
+{% block content %}
+<section class="topbar">
+  <div>
+    <p>Réglages</p>
+    <h1>Paramètres généraux</h1>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="POST" action="{{ url_for('admin_save_settings') }}" class="grid-form">
+    <label>WhatsApp au format international sans +
+      <input name="whatsapp" value="{{ data.settings.whatsapp }}">
+    </label>
+    <label>Email footer / texte contact
+      <input name="footer_email" value="{{ data.settings.footer_email }}">
+    </label>
+    <label>Localisation
+      <input name="location" value="{{ data.settings.location }}">
+    </label>
+    <button>Enregistrer réglages</button>
+  </form>
+</section>
+{% endblock %}
